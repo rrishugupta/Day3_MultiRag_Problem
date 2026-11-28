@@ -1,0 +1,26 @@
+
+# Dependencies and virtual environments
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+.claude/settings.local.json
+
+# Cache and generated files
+.cache/
+.pytest_cache/
+dist/
+build/
+*.log
+*.zip
