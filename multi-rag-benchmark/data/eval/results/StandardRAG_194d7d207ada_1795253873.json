@@ -1,0 +1,172 @@
+{
+  "summary": {
+    "engine": "StandardRAG",
+    "config_fingerprint": "194d7d207ada",
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "run_at": "2026-11-21T09:37:53.761244+00:00",
+    "mean_rcr": 0.55,
+    "rcr_by_type": {
+      "direct_fact": 0.6666666666666666,
+      "paraphrase": 0.6666666666666666,
+      "temporal": 1.0,
+      "multi_hop": 0.16666666666666666
+    },
+    "retrieval_latency": {
+      "n": 13,
+      "median_ms": 290.4926489998161,
+      "p95_ms": 331.6547070000979
+    },
+    "failures": [
+      "TAX-001",
+      "TAX-004",
+      "GRC-002",
+      "GRC-003",
+      "DEAL-003"
+    ]
+  },
+  "rows": [
+    {
+      "question_id": "TAX-001",
+      "question_type": "direct_fact",
+      "retrieved": [
+        "doc_bba1b56a/page_1/chunk_000",
+        "doc_d3d27474/page_1/chunk_004",
+        "doc_7ce04ab7/page_1/chunk_004"
+      ],
+      "rcr": 0.0,
+      "retrieval_ms": 248.2737889999953
+    },
+    {
+      "question_id": "TAX-002",
+      "question_type": "paraphrase",
+      "retrieved": [
+        "doc_cc1c343f/page_1/chunk_003",
+        "doc_bba1b56a/page_1/chunk_000",
+        "doc_cc1c343f/page_1/chunk_004"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 300.24283100010507
+    },
+    {
+      "question_id": "TAX-003",
+      "question_type": "temporal",
+      "retrieved": [
+        "doc_bba1b56a/page_1/chunk_002",
+        "doc_ef771a54/page_1/chunk_003",
+        "doc_0a322225/page_1/chunk_005"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 272.1415319999778
+    },
+    {
+      "question_id": "TAX-004",
+      "question_type": "multi_hop",
+      "retrieved": [
+        "doc_bba1b56a/page_1/chunk_003",
+        "doc_40936dfa/page_1/chunk_001",
+        "doc_bfaa58f1/page_1/chunk_001"
+      ],
+      "rcr": 0.5,
+      "retrieval_ms": 341.2048100001357
+    },
+    {
+      "question_id": "TAX-005",
+      "question_type": "unanswerable",
+      "retrieved": [
+        "doc_7ce04ab7/page_1/chunk_005",
+        "doc_ef771a54/page_1/chunk_003",
+        "doc_c050d857/page_1/chunk_002"
+      ],
+      "rcr": null,
+      "retrieval_ms": 300.32780600004116
+    },
+    {
+      "question_id": "GRC-001",
+      "question_type": "direct_fact",
+      "retrieved": [
+        "doc_10de92c6/page_1/chunk_002",
+        "doc_9fd23ec8/page_1/chunk_004",
+        "doc_fa4b89bb/page_1/chunk_003"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 266.1682139998902
+    },
+    {
+      "question_id": "GRC-002",
+      "question_type": "paraphrase",
+      "retrieved": [
+        "doc_5eda3916/page_1/chunk_001",
+        "doc_75c93dc8/page_1/chunk_001",
+        "doc_018d756a/page_1/chunk_002"
+      ],
+      "rcr": 0.0,
+      "retrieval_ms": 278.09288799994647
+    },
+    {
+      "question_id": "GRC-003",
+      "question_type": "multi_hop",
+      "retrieved": [
+        "doc_d9a15b5f/page_1/chunk_002",
+        "doc_10de92c6/page_1/chunk_000",
+        "doc_fa4b89bb/page_1/chunk_002"
+      ],
+      "rcr": 0.0,
+      "retrieval_ms": 306.30254299990156
+    },
+    {
+      "question_id": "GRC-004",
+      "question_type": "unanswerable",
+      "retrieved": [
+        "doc_10de92c6/page_1/chunk_003",
+        "doc_17f5dbf9/page_1/chunk_005",
+        "doc_2fb25d05/page_1/chunk_004"
+      ],
+      "rcr": null,
+      "retrieval_ms": 290.4926489998161
+    },
+    {
+      "question_id": "DEAL-001",
+      "question_type": "direct_fact",
+      "retrieved": [
+        "doc_5c29f43a/page_1/chunk_000",
+        "doc_ef186766/page_1/chunk_003",
+        "doc_f519984d/page_1/chunk_001"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 271.33933699997215
+    },
+    {
+      "question_id": "DEAL-002",
+      "question_type": "paraphrase",
+      "retrieved": [
+        "doc_5c29f43a/page_1/chunk_002",
+        "doc_84692152/page_1/chunk_000",
+        "doc_de8c4118/page_1/chunk_000"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 291.1491049999313
+    },
+    {
+      "question_id": "DEAL-003",
+      "question_type": "multi_hop",
+      "retrieved": [
+        "doc_ef186766/page_1/chunk_005",
+        "doc_cdfa075c/page_1/chunk_005",
+        "doc_f519984d/page_1/chunk_004"
+      ],
+      "rcr": 0.0,
+      "retrieval_ms": 331.6547070000979
+    },
+    {
+      "question_id": "DEAL-004",
+      "question_type": "unanswerable",
+      "retrieved": [
+        "doc_ef186766/page_1/chunk_000",
+        "doc_cdfa075c/page_1/chunk_005",
+        "doc_662a49fa/page_1/chunk_001"
+      ],
+      "rcr": null,
+      "retrieval_ms": 280.9511130001283
+    }
+  ]
+}

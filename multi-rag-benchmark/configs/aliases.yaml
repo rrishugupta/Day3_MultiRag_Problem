@@ -1,0 +1,13 @@
+# Domain dictionary: canonical entity -> aliases. Equivalence is asserted ONLY where listed here.
+Financial Intelligence Unit: [FIU, FIU-IND, "Financial Intelligence Unit-India"]
+Input Tax Credit: [ITC, input tax credit]
+Input Service Distributor: [ISD]
+Suspicious Transaction Report: [STR, suspicious transaction reports]
+Know Your Customer: [KYC]
+Permanent Account Number: [PAN]
+Material Adverse Change: [MAC, material adverse change]
+Synthetic Tax Board: [the Board, Board, Tax Board]
+Synthetic Reserve Authority: [Reserve Authority, regulator]
+Buyer: [the Buyer]
+Sellers: [the Sellers, Seller]
+e-invoice: [e-invoices, e-invoicing, electronic invoice]

@@ -1,0 +1,736 @@
+{
+  "summary": {
+    "engine": "StandardRAG",
+    "config_fingerprint": "ff7fc97db89f",
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "run_at": "2026-11-21T09:51:00.596828+00:00",
+    "mean_rcr": 0.7,
+    "rcr_by_type": {
+      "direct_fact": 0.6666666666666666,
+      "paraphrase": 1.0,
+      "temporal": 1.0,
+      "multi_hop": 0.3333333333333333
+    },
+    "retrieval_latency": {
+      "n": 13,
+      "median_ms": 497.88788199998635,
+      "p95_ms": 576.2322409998433
+    },
+    "failures": [
+      "TAX-001",
+      "TAX-004",
+      "GRC-003",
+      "DEAL-003"
+    ],
+    "abstention_rate_on_unanswerable": 1.0,
+    "mean_faithfulness": 0.9038780663780663
+  },
+  "rows": [
+    {
+      "question_id": "TAX-001",
+      "question_type": "direct_fact",
+      "retrieved": [
+        "doc_bba1b56a/page_1/chunk_000",
+        "doc_d3d27474/page_1/chunk_004",
+        "doc_bfaa58f1/page_1/chunk_000",
+        "doc_7ce04ab7/page_1/chunk_004",
+        "doc_40936dfa/page_1/chunk_000"
+      ],
+      "rcr": 0.0,
+      "retrieval_ms": 497.88788199998635,
+      "answer": "# Time Limit for Claiming Input Tax Credit\n\n## Conclusion\nAccording to the indexed sources, the claim must be made **on or before the due date of the March return following the financial year**. Two of the retrieved chunks state this. The evidence does not give a statutory section or rule number for it, and it does not say which Act the rule comes from.\n\n## Supporting Evidence\n- **Time limit:** \"The claim must be made on or before the due date of the March return following the financial year.\" This appears in two documents:\n  - `tax_synthetic_distractor_03.md`, Section 5 (doc_7ce04ab7/page_1/chunk_004)\n  - `tax_synthetic_distractor_08.md`, Section 1 (doc_40936dfa/page_1/chunk_000)\n- **Related conditions (not time limits):**\n  - Credit may be claimed only if the supplier has filed the return and the tax charged has been paid to the government (`tax_synthetic_gst_circular.md`, Section 1; doc_bba1b56a/page_1/chunk_000).\n  - For capital goods, credit may be claimed only if the recipient has received the goods and the return is filed (doc_d3d27474/page_1/chunk_004; doc_bfaa58f1/page_1/chunk_000).\n\n## Evidence Gaps and Risks\n1. **Context of the time-limit text:** Both chunks sit under the heading \"Input Tax Credit reversal\", not a heading on claim timing. The sentence may belong to a different context, such as a reversal-related re-claim. The evidence does not settle this, so the deadline should not be treated as a general rule for all input tax credit claims without checking the full source.\n2. **Source quality:** The files are named \"synthetic\" and \"distractor\". The chunks are duplicates of each other, so they do not independently corroborate the rule. They also appear not to be authoritative primary legislation.\n3. **No statutory reference:** The evidence gives no section or rule number, notification or circular number, and no Act. I have not supplied one, because that would go beyond the evidence.\n4. **Ambiguous wording:** The text does not say whether \"March return\" means the return for the month of March or the return due in March, nor what the \"due date\" is. It does not say whether the deadline applies to all input tax credit claims or only to certain categories.\n5. **Missing dates:** The evidence does not say when the rule took effect or whether it is prospective or a retrospective clarification.\n\n## Recommendation\nBefore advising a client, check the deadline against the operative provision of the governing statute and any current amendments or circulars. Confirm the exact due date applicable to the relevant financial year.\n\n---\n*Estimated Output Tokens: ~643 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 497.88788199998635,
+        "llm_generation_ms": 7340.32374200001,
+        "total_ms": 7838.211623999996,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 643,
+        "actual_output_tokens": 887,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -244,
+        "estimation_variance_percent": 27.51
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "The claim for input tax credit must be made on or before the due date of the March return following the financial year.",
+          "supported": true
+        },
+        {
+          "claim": "The time-limit sentence appears in two documents (tax_synthetic_distractor_03.md Section 5 and tax_synthetic_distractor_08.md Section 1).",
+          "supported": true
+        },
+        {
+          "claim": "A registered taxpayer may claim input tax credit only if the supplier has filed the return and the tax charged has been paid to the government.",
+          "supported": true
+        },
+        {
+          "claim": "For capital goods, credit may be claimed only if the recipient has received the goods and the return is filed.",
+          "supported": true
+        },
+        {
+          "claim": "Both chunks containing the time-limit text sit under the heading \"Input Tax Credit reversal\".",
+          "supported": true
+        }
+      ],
+      "faithfulness": 1.0
+    },
+    {
+      "question_id": "TAX-002",
+      "question_type": "paraphrase",
+      "retrieved": [
+        "doc_cc1c343f/page_1/chunk_003",
+        "doc_cc1c343f/page_1/chunk_004",
+        "doc_0a322225/page_1/chunk_002",
+        "doc_bba1b56a/page_1/chunk_000",
+        "doc_ef771a54/page_1/chunk_003"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 576.2322409998433,
+      "answer": "# Input Tax Credit Where the Vendor Has Not Filed a Return\n\n## Short Answer\nOn the indexed evidence, **likely not**. The one directly relevant source states that input tax credit (ITC) may be claimed only if the supplier has filed the return and the tax charged has been paid to the government. If your vendor never filed, that condition is not met.\n\n## Supporting Evidence\n- **Primary source:** *tax_synthetic_gst_circular.md*, Section 1 (\"Input Tax Credit Eligibility\") [doc_bba1b56a/page_1/chunk_000]. A registered taxpayer may claim ITC **only if**:\n  1. the supplier has filed the return, **and**\n  2. the tax charged has been paid to the government.\n\nThese are cumulative conditions. Your payment of tax to the vendor is not enough on its own.\n\n## Sources Not Relied On\nFour other chunks state that credit may be claimed only if \"the recipient has received the goods and the return is filed\" [doc_cc1c343f/page_1/chunk_003; doc_cc1c343f/page_1/chunk_004; doc_0a322225/page_1/chunk_002; doc_ef771a54/page_1/chunk_003]. I did not rely on them for these reasons:\n- They sit under unrelated headings (Input Service Distributor registration, E-invoicing for exports).\n- They do not say whose return must be filed, so they do not address the vendor-default question.\n- They repeat the same text, which suggests boilerplate rather than independent authority.\n\n## Gaps and Caveats\n- **No statutory citation:** The evidence is a circular-style document with no section or rule number from the underlying GST legislation. I am not citing a statutory provision, to avoid inventing one.\n- **Missing details:** The sources do not cover:\n  - provisional or matching-based credit;\n  - time limits;\n  - recovery from the defaulting supplier;\n  - the buyer's remedies, such as a bona fide purchaser defence;\n  - reversal and reclaim mechanics if the vendor later files.\n- **Jurisdiction and currency:** The documents do not state their date, issuing authority or legal force. Please verify them against the current statute, rules and case law before advising a client.\n\n## Practical Considerations (Not Drawn from Sources)\nConsider the following steps, each subject to verification against current law:\n- Check whether the vendor's return appears in your credit-matching records.\n- Seek vendor compliance or a contractual recovery.\n- If credit was already claimed, assess the reversal exposure.\n\n---\n*Estimated Output Tokens: ~596 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 576.2322409998433,
+        "llm_generation_ms": 7222.472754000137,
+        "total_ms": 7798.70499499998,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 596,
+        "actual_output_tokens": 865,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -269,
+        "estimation_variance_percent": 31.1
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "A registered taxpayer may claim input tax credit only if the supplier has filed the return and the tax charged has been paid to the government.",
+          "supported": true
+        },
+        {
+          "claim": "The supplier's filing of the return and payment of tax to the government are cumulative conditions for claiming input tax credit.",
+          "supported": false
+        },
+        {
+          "claim": "Payment of tax to the vendor alone is not enough to claim input tax credit.",
+          "supported": false
+        },
+        {
+          "claim": "Four other chunks state that credit may be claimed only if the recipient has received the goods and the return is filed.",
+          "supported": true
+        },
+        {
+          "claim": "The other chunks sit under unrelated headings (Input Service Distributor registration, E-invoicing for exports).",
+          "supported": true
+        },
+        {
+          "claim": "The other chunks do not say whose return must be filed.",
+          "supported": true
+        },
+        {
+          "claim": "The documents do not state their date, issuing authority or legal force.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 0.7142857142857143
+    },
+    {
+      "question_id": "TAX-003",
+      "question_type": "temporal",
+      "retrieved": [
+        "doc_bba1b56a/page_1/chunk_002",
+        "doc_0a322225/page_1/chunk_005",
+        "doc_c050d857/page_1/chunk_003",
+        "doc_bfaa58f1/page_1/chunk_003",
+        "doc_ef771a54/page_1/chunk_001"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 379.81278300003396,
+      "answer": "## Conclusion\n\nBased on the indexed evidence, **yes, the ISD PAN rule is expressed as a retrospective clarification, effective from 1 April 2024 (2024-04-01).** The source is a single document, so this rests on limited corroboration.\n\n## Evidence\n\n- **Primary source:** [doc_bba1b56a/page_1/chunk_002] (tax_synthetic_gst_circular.md, Section 3, \"Retrospective Clarification\"). The Board states that it \"clarifies, with retrospective effect from 2024-04-01, that credit on a Input Service Distributor invoice is distributed only to units with the same PAN.\"\n- **Characterisation:** The provision is framed as a *clarification* with *retrospective effect*. This differs from a prospective amendment, which would operate only from its date of issue or notification. On the text, the rule is treated as applying to ISD credit distribution from 2024-04-01.\n\n## Retrieved material not relied upon\n\n| Chunk | Why excluded |\n|---|---|\n| [doc_0a322225/page_1/chunk_005], [doc_c050d857/page_1/chunk_003] | These refer to units sharing the same **registration**, not the same **PAN**. They also sit under a \"valuation rules\" heading and give no ISD reference or effective date. They are not evidence for the PAN rule. |\n| [doc_bfaa58f1/page_1/chunk_003] | The retrospective date (2025-03-01) relates to an \"earlier circular\" applying to pending assessments. It does not mention ISD or PAN and should not be conflated with the 2024-04-01 date. |\n| [doc_ef771a54/page_1/chunk_001] | It concerns conditions for claiming credit (receipt of goods, filing of return) and is unrelated to ISD distribution. |\n\n## Evidence gaps and risks\n\n- **No statutory citation:** The retrieved text gives no circular number, date of issue, or underlying CGST Act or Rules provision. I cannot cite a specific section or rule, and none should be inferred.\n- **Source authenticity:** The file is named \"tax_synthetic_gst_circular.md\". Confirm the circular against the official CBIC/GST portal publication before advising clients.\n- **Legal validity of retrospectivity:** A circular's ability to operate retrospectively, especially if it changes the law rather than interpreting it, may be contestable. The evidence does not address this. Check the parent statute and any case law before relying on it.\n- **Transition and open-period impact:** The evidence says nothing about how credits already distributed between 2024-04-01 and the circular's issue date are treated, or about any reversal, interest or penalty.\n- **Possible conflict:** The \"same registration\" chunks suggest a different test (registration vs PAN). Their provenance and context are unclear, so I cannot say whether they conflict with the PAN rule.\n\n## Recommended next steps\n\n1. Obtain the full circular, including its number, date and legal basis.\n2. Review ISD distributions made since 2024-04-01 for cross-PAN units.\n3. Assess exposure and any rectification options if cross-PAN distributions occurred.\n\n---\n*Estimated Output Tokens: ~735 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 379.81278300003396,
+        "llm_generation_ms": 7953.82351100011,
+        "total_ms": 8333.636294000144,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 735,
+        "actual_output_tokens": 1065,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -330,
+        "estimation_variance_percent": 30.99
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "The Board clarifies, with retrospective effect from 2024-04-01, that credit on an Input Service Distributor invoice is distributed only to units with the same PAN.",
+          "supported": true
+        },
+        {
+          "claim": "The ISD PAN rule is framed as a clarification with retrospective effect, applying to ISD credit distribution from 1 April 2024.",
+          "supported": true
+        },
+        {
+          "claim": "The source for the ISD PAN rule is a single document.",
+          "supported": true
+        },
+        {
+          "claim": "Units with a different registration may not receive distributed credit.",
+          "supported": false
+        },
+        {
+          "claim": "The 2025-03-01 retrospective date relates to an earlier circular applying to pending assessments.",
+          "supported": true
+        },
+        {
+          "claim": "The evidence chunk doc_ef771a54 concerns conditions for claiming credit, namely receipt of goods and filing of return.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 0.8333333333333334
+    },
+    {
+      "question_id": "TAX-004",
+      "question_type": "multi_hop",
+      "retrieved": [
+        "doc_bba1b56a/page_1/chunk_003",
+        "doc_40936dfa/page_1/chunk_001",
+        "doc_0a322225/page_1/chunk_000",
+        "doc_bfaa58f1/page_1/chunk_001",
+        "doc_c050d857/page_1/chunk_002"
+      ],
+      "rcr": 0.5,
+      "retrieval_ms": 662.1103760001006,
+      "answer": "# E-invoicing Threshold: Analysis Based on Indexed Evidence\n\n## 1. Short Answer\n\nThe only source whose heading directly addresses the e-invoicing threshold is **Section 4 (E-invoicing Threshold)** of `tax_synthetic_gst_circular.md`. It states that taxpayers with **aggregate turnover above \u20b95 crore** must issue e-invoices, **prospectively from 1 April 2025** [doc_bba1b56a/page_1/chunk_003].\n\n**The ISD comparison cannot be answered from the evidence.** None of the retrieved passages mentions Input Service Distributor (ISD) provisions or an ISD clarification. I cannot say whether the e-invoicing threshold is prospective or retrospective *relative to* an ISD clarification without inventing content.\n\n## 2. Evidence Assessment\n\n| Source | Threshold | Effective date | Relevance |\n|---|---|---|---|\n| `tax_synthetic_gst_circular.md`, Sec. 4 [doc_bba1b56a/page_1/chunk_003] | > \u20b95 crore (aggregate turnover) | 2025-04-01, stated as prospective | **Primary.** Section heading matches the query. |\n| `tax_synthetic_distractor_08.md`, Sec. 2 [doc_40936dfa/page_1/chunk_001] | > \u20b930 crore | 2024-05-01 | Conflicting. Appears under an \"Input Tax Credit reversal\" heading. |\n| `tax_synthetic_distractor_02.md`, Sec. 1 [doc_0a322225/page_1/chunk_000] | > \u20b93 crore | 2024-06-01 | Conflicting. Appears under an \"Input Tax Credit reversal\" heading. |\n| `tax_synthetic_distractor_07.md`, Sec. 2 [doc_bfaa58f1/page_1/chunk_001] | > \u20b97 crore | 2025-01-01 | Conflicting. Appears under a \"composition scheme\" heading. |\n| `tax_synthetic_distractor_06.md`, Sec. 3 [doc_c050d857/page_1/chunk_002] | > \u20b912 crore | 2022-02-01 | Conflicting. Appears under a \"valuation rules\" heading. |\n\n## 3. Reasoning on Conflicting Figures\n\n- The five passages give five different thresholds (\u20b93, 5, 7, 12 and 30 crore) with different dates.\n- I rely on the \u20b95 crore figure because it sits under the section titled \"E-invoicing Threshold\" and explicitly uses the term \"aggregate turnover\" and the word \"prospectively\". The other passages sit under unrelated headings (ITC reversal, composition scheme, valuation rules), and their file names indicate distractor material.\n- This is a judgement on relevance and heading alignment, not a legal determination. The documents do not state their hierarchy, issuing authority, or supersession relationship. They also do not give circular numbers, notification numbers, or CGST Act/Rules references, so **I cannot cite any statutory provision**.\n\n## 4. Prospective vs. Retrospective\n\n- **E-invoicing threshold:** The evidence expressly characterises the \u20b95 crore threshold as **prospective**, effective 2025-04-01 [doc_bba1b56a/page_1/chunk_003].\n- **ISD clarification:** Not present in the retrieved evidence. No comparison can be made, and I cannot say whether any ISD clarification is retrospective or prospective.\n- Note that the \"retrospective amendment\" heading in doc_c050d857 relates to valuation rules, not ISD, and the passage text itself gives only an e-invoicing date (2022-02-01) without any retrospective language.\n\n## 5. Gaps and Recommended Next Steps\n\n1. Retrieve the ISD clarification document, including its circular number and date, and its operative or applicability clause.\n2. Confirm the e-invoicing threshold against the primary notification, with number and date, since the indexed text provides no statutory citation.\n3. Resolve the conflicting thresholds by identifying the authoritative, currently in-force instrument before advising a client.\n\n---\n*Estimated Output Tokens: ~871 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 662.1103760001006,
+        "llm_generation_ms": 10116.473428999825,
+        "total_ms": 10778.583804999926,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 871,
+        "actual_output_tokens": 1427,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -556,
+        "estimation_variance_percent": 38.96
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "Section 4 of tax_synthetic_gst_circular.md states that taxpayers with aggregate turnover above \u20b95 crore must issue e-invoices.",
+          "supported": true
+        },
+        {
+          "claim": "The \u20b95 crore e-invoicing threshold applies prospectively from 1 April 2025.",
+          "supported": true
+        },
+        {
+          "claim": "The \u20b95 crore threshold is characterised in the evidence as prospective.",
+          "supported": true
+        },
+        {
+          "claim": "A distractor passage states that taxpayers with turnover above \u20b930 crore must issue e-invoices from 2024-05-01.",
+          "supported": true
+        },
+        {
+          "claim": "A distractor passage states that taxpayers with turnover above \u20b93 crore must issue e-invoices from 2024-06-01.",
+          "supported": true
+        },
+        {
+          "claim": "A distractor passage states that taxpayers with turnover above \u20b97 crore must issue e-invoices from 2025-01-01.",
+          "supported": true
+        },
+        {
+          "claim": "A distractor passage states that taxpayers with turnover above \u20b912 crore must issue e-invoices from 2022-02-01.",
+          "supported": true
+        },
+        {
+          "claim": "The retrieved evidence contains no mention of Input Service Distributor (ISD) provisions or an ISD clarification.",
+          "supported": true
+        },
+        {
+          "claim": "The passage in doc_c050d857 under the 'retrospective amendment' heading gives only an e-invoicing date of 2022-02-01 and contains no retrospective language.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 1.0
+    },
+    {
+      "question_id": "TAX-005",
+      "question_type": "unanswerable",
+      "retrieved": [
+        "doc_7ce04ab7/page_1/chunk_005",
+        "doc_c050d857/page_1/chunk_002",
+        "doc_ef771a54/page_1/chunk_004",
+        "doc_bfaa58f1/page_1/chunk_004",
+        "doc_bba1b56a/page_1/chunk_003"
+      ],
+      "rcr": null,
+      "retrieval_ms": 569.6675120000236,
+      "answer": "## Conclusion\n\n**The indexed sources do not contain the answer.** No retrieved passage states a late fee, penalty, or interest for delayed e-invoice generation, and none is identified as \"Section 9\". I cannot provide a figure or statutory reference without inventing one.\n\n## Evidence Review\n\n| Chunk | Source / Section | Content | Relevance to the question |\n|---|---|---|---|\n| doc_bba1b56a/page_1/chunk_003 | tax_synthetic_gst_circular.md, Section 4 (E-invoicing Threshold) | E-invoicing applies to taxpayers with aggregate turnover above \u20b95 crore, prospectively from 2025-04-01 | Applicability threshold only; no late fee |\n| doc_7ce04ab7/page_1/chunk_005 | tax_synthetic_distractor_03.md, Section 6 | Turnover above \u20b915 crore, e-invoices from 2025-09-01 | No late fee; the heading (\"Retrospective amendment of valuation rules\") does not match the content |\n| doc_c050d857/page_1/chunk_002 | tax_synthetic_distractor_06.md, Section 3 | Turnover above \u20b912 crore, e-invoices from 2022-02-01 | No late fee; same heading and content mismatch |\n| doc_ef771a54/page_1/chunk_004 and doc_bfaa58f1/page_1/chunk_004 | distractor_01 and distractor_07, Section 5 (E-invoicing for exports) | A claim must be made on or before the due date of the March return following the financial year | A claim deadline, not a late fee for e-invoice generation |\n\n## Gaps and Cautions\n\n- **No \"Section 9\" in evidence.** The retrieved sections are numbered 3, 4, 5 and 6 only. Section 9 of the primary circular (tax_synthetic_gst_circular.md) was not retrieved, so I cannot confirm whether it exists or what it says.\n- **Conflicting thresholds.** The sources give \u20b95 crore (from 2025-04-01), \u20b912 crore (from 2022-02-01) and \u20b915 crore (from 2025-09-01). Only the circular is the apparent primary source. The \"distractor\" files should not be relied on without verifying their provenance. Their headings also do not match their content, which reduces their reliability.\n- **No amount, rate, cap or condition** for any late fee appears anywhere in the evidence.\n\n## Recommended Next Steps\n\n1. Retrieve Section 9 of tax_synthetic_gst_circular.md, or the underlying notification or rule on e-invoicing penalties, and re-run the query.\n2. Until then, do not quote any late fee figure to the client.\n3. If you need a position from outside the indexed corpus, such as the CGST Act penalty provisions or the e-invoice reporting time limit notifications, please treat it as a separate verification exercise against primary sources.\n\n---\n*Estimated Output Tokens: ~625 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 569.6675120000236,
+        "llm_generation_ms": 7112.8319249999095,
+        "total_ms": 7682.499436999933,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 625,
+        "actual_output_tokens": 1003,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -378,
+        "estimation_variance_percent": 37.69
+      },
+      "abstained": true
+    },
+    {
+      "question_id": "GRC-001",
+      "question_type": "direct_fact",
+      "retrieved": [
+        "doc_10de92c6/page_1/chunk_002",
+        "doc_9fd23ec8/page_1/chunk_004",
+        "doc_fa4b89bb/page_1/chunk_003",
+        "doc_17f5dbf9/page_1/chunk_002",
+        "doc_17f5dbf9/page_1/chunk_004"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 539.5112930000323,
+      "answer": "# Suspicious Transaction Report (STR) Filing Timeline\n\n## Direct Answer\n\nBased on the indexed evidence, the only source that squarely addresses STR filing by regulated entities is the KYC Direction, which sets the deadline at **seven (7) days from the date the entity concludes suspicion**.\n\n> \"Regulated entities must file a suspicious transaction report with the Financial Intelligence Unit within seven days of concluding suspicion.\" [doc_10de92c6/page_1/chunk_002] (grc_synthetic_kyc_direction.md, Clause 6)\n\n## Conflicting Evidence in the Index\n\nThe retrieved set contains other passages with different deadlines. They conflict with each other and with the Direction.\n\n| Source | Clause | Stated deadline | Trigger | Assessment |\n|---|---|---|---|---|\n| grc_synthetic_kyc_direction.md [doc_10de92c6/page_1/chunk_002] | Cl. 6, Suspicious Transaction Reporting | 7 days | Concluding suspicion | **Primary. Relied upon.** |\n| grc_synthetic_distractor_01.md [doc_9fd23ec8/page_1/chunk_004] | Cl. 5, Escalation to compliance officer | 3 days | \"the event\" | Differs. Appears to be a different document and context. |\n| grc_synthetic_distractor_04.md [doc_17f5dbf9/page_1/chunk_002] | Cl. 3, Escalation to compliance officer | 15 days | \"the event\" | Differs. |\n| grc_synthetic_distractor_07.md [doc_fa4b89bb/page_1/chunk_003] | Cl. 4, Escalation to compliance officer | 30 days | \"the event\" | Differs. |\n| grc_synthetic_distractor_04.md [doc_17f5dbf9/page_1/chunk_004] | Cl. 5, Record retention | 7 days | \"the event\" | Consistent in number, but sits under a \"Record retention\" heading, so it is weak support. |\n\n## Basis for Prioritising the KYC Direction\n\n1. **Subject-matter fit:** Clause 6 is titled \"Suspicious Transaction Reporting\" and addresses the filing obligation directly. The other clauses sit under \"escalation to the compliance officer\" or \"record retention\" headings, which do not match the question.\n2. **Clear trigger:** The Direction ties the clock to *concluding suspicion*. The other passages use the undefined term \"the event.\"\n3. **Document nature:** The Direction is the only source that reads as a regulatory instrument applicable to regulated entities. The others are labelled as distractor documents in the index.\n\n## Caveats and Evidence Gaps\n\n- **Unresolved conflict:** The index does not show the hierarchy, issuing authority, or effective dates of these documents. I cannot confirm from the evidence that the Direction overrides the others. My preference for it rests on relevance, not on a documented order of precedence.\n- **Internal escalation versus external filing:** The 3-, 15-, and 30-day clauses are headed as escalation to the compliance officer, yet they speak of filing with the FIU. This ambiguity cannot be resolved from the extracts.\n- **Penalties:** The retrieved evidence contains no consequences for late filing, so none are stated here.\n- **Source verification:** The documents are synthetic. Before relying on this for client advice, verify against the current statutory or regulatory text (for example, the applicable PMLA rules and RBI/FIU-IND guidance).\n\n## Recommended Control Mapping\n\n- Set the STR workflow SLA to **7 days from the date suspicion is concluded**, and record that date in the case file.\n- Set internal escalation to the compliance officer to a shorter window, so that the 7-day external clock is not at risk.\n- Document the decision on when suspicion was \"concluded\" to make the filing auditable.\n\n---\n*Estimated Output Tokens: ~868 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 539.5112930000323,
+        "llm_generation_ms": 9526.265633000094,
+        "total_ms": 10065.776926000126,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 868,
+        "actual_output_tokens": 1327,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -459,
+        "estimation_variance_percent": 34.59
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "Regulated entities must file a suspicious transaction report with the Financial Intelligence Unit within seven days of concluding suspicion.",
+          "supported": true
+        },
+        {
+          "claim": "The KYC Direction is the only source in the index that squarely addresses STR filing by regulated entities.",
+          "supported": false
+        },
+        {
+          "claim": "Clause 6 of the KYC Direction is titled \"Suspicious Transaction Reporting.\"",
+          "supported": true
+        },
+        {
+          "claim": "grc_synthetic_distractor_01.md, Clause 5, sets a 3-day deadline for filing with the Financial Intelligence Unit, measured from \"the event.\"",
+          "supported": true
+        },
+        {
+          "claim": "grc_synthetic_distractor_04.md, Clause 3, sets a 15-day deadline for filing with the Financial Intelligence Unit, measured from the event.",
+          "supported": true
+        },
+        {
+          "claim": "grc_synthetic_distractor_07.md, Clause 4, sets a 30-day deadline for filing with the Financial Intelligence Unit, measured from the event.",
+          "supported": true
+        },
+        {
+          "claim": "grc_synthetic_distractor_04.md, Clause 5, sets a 7-day filing deadline from the event and sits under a \"Record retention\" heading.",
+          "supported": true
+        },
+        {
+          "claim": "The other clauses sit under \"escalation to the compliance officer\" or \"record retention\" headings.",
+          "supported": true
+        },
+        {
+          "claim": "The other documents are labelled as distractor documents in the index.",
+          "supported": true
+        },
+        {
+          "claim": "The documents in the index are synthetic.",
+          "supported": true
+        },
+        {
+          "claim": "The applicable PMLA rules and RBI/FIU-IND guidance govern the STR filing timeline.",
+          "supported": false
+        }
+      ],
+      "faithfulness": 0.8181818181818182
+    },
+    {
+      "question_id": "GRC-002",
+      "question_type": "paraphrase",
+      "retrieved": [
+        "doc_5eda3916/page_1/chunk_001",
+        "doc_018d756a/page_1/chunk_002",
+        "doc_d9a15b5f/page_1/chunk_004",
+        "doc_10de92c6/page_1/chunk_001",
+        "doc_75c93dc8/page_1/chunk_001"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 302.2936069999105,
+      "answer": "## Short Answer\n\nFor **high-risk customers**, KYC records must be updated **at least every two years**. This comes from the only indexed source that directly addresses periodic KYC updation: *grc_synthetic_kyc_direction.md, Clause 5 (Periodic KYC Updation)* [doc_10de92c6/page_1/chunk_001].\n\n## Evidence Mapping\n\n| Risk tier | Required refresh frequency | Source |\n|---|---|---|\n| High-risk | At least every 2 years | [doc_10de92c6/page_1/chunk_001], Clause 5, Periodic KYC Updation |\n\n## Interpretation Note: \"Risky Clients\"\n\nI have read \"risky clients\" as **high-risk customers**. If you meant medium-risk customers, the indexed sources conflict (see below), so I cannot give a reliable answer for that tier.\n\n## Conflicting Medium-Risk Material (Not Relied Upon)\n\nThe retrieved set contains four medium-risk statements that give inconsistent intervals:\n\n- 12 years [doc_5eda3916/page_1/chunk_001] and [doc_018d756a/page_1/chunk_002]\n- 7 years [doc_d9a15b5f/page_1/chunk_004]\n- 3 years [doc_75c93dc8/page_1/chunk_001]\n\nThese come from files labelled as distractors (`grc_synthetic_distractor_*`). Their clause headings (for example, \"Cash transaction reporting\" or \"Suspicious transaction escalation\") do not match the subject of the statement. I therefore did not rely on them. Please do not use them to set a medium-risk cycle until the authoritative source is confirmed.\n\n## Evidence Gaps and Caveats\n\n- **Issuing authority is not identified.** The sources are synthetic files with no named regulator, circular, or effective date. I cannot confirm that Clause 5 reflects an actual regulatory instrument, such as an RBI Master Direction, so please verify against the primary text before relying on it for client advice.\n- **Trigger-based updates are not covered.** The evidence does not say whether event-driven refreshes are required in addition to the periodic cycle.\n- **Penalties are not documented.** The retrieved sources state no consequences for missing the refresh cycle, and I have not inferred any.\n- **Low-risk tier is absent.** No evidence was retrieved for that tier.\n\n## Recommended Control Mapping\n\n- Configure the KYC system to flag high-risk customer records for refresh no later than 24 months after the last update.\n- Keep audit evidence of each refresh date, ideally with a pre-due-date alert to allow for slippage.\n- Confirm the medium-risk cycle against the authoritative policy or regulation before setting it.\n\n---\n*Estimated Output Tokens: ~610 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 302.2936069999105,
+        "llm_generation_ms": 7389.63654600002,
+        "total_ms": 7691.93015299993,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 610,
+        "actual_output_tokens": 934,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -324,
+        "estimation_variance_percent": 34.69
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "For high-risk customers, KYC records must be updated at least every two years.",
+          "supported": true
+        },
+        {
+          "claim": "The high-risk two-year requirement comes from grc_synthetic_kyc_direction.md, Clause 5 (Periodic KYC Updation).",
+          "supported": true
+        },
+        {
+          "claim": "Medium-risk customers must have KYC records updated at least every 12 years (stated in two sources).",
+          "supported": true
+        },
+        {
+          "claim": "Medium-risk customers must have KYC records updated at least every 7 years.",
+          "supported": true
+        },
+        {
+          "claim": "Medium-risk customers must have KYC records updated at least every 3 years.",
+          "supported": true
+        },
+        {
+          "claim": "The retrieved set contains four medium-risk statements.",
+          "supported": false
+        },
+        {
+          "claim": "The conflicting medium-risk statements come from files labelled as distractors (grc_synthetic_distractor_*).",
+          "supported": true
+        },
+        {
+          "claim": "The clause headings of the medium-risk statements (e.g., 'Cash transaction reporting', 'Suspicious transaction escalation') do not match the subject of the KYC refresh statement.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 0.875
+    },
+    {
+      "question_id": "GRC-003",
+      "question_type": "multi_hop",
+      "retrieved": [
+        "doc_d9a15b5f/page_1/chunk_002",
+        "doc_fa4b89bb/page_1/chunk_002",
+        "doc_5eda3916/page_1/chunk_001",
+        "doc_018d756a/page_1/chunk_002",
+        "doc_d9a15b5f/page_1/chunk_005"
+      ],
+      "rcr": 0.0,
+      "retrieval_ms": 337.75511200019537,
+      "answer": "# Assessment: Consequence of Missing the STR Deadline\n\n## Conclusion\n**The indexed sources do not answer this question.** None of the retrieved passages mention Suspicious Transaction Reports (STRs), an STR filing deadline, or a consequence for missing one. I therefore cannot state a consequence or its source, and I have not inferred one.\n\n## What the retrieved evidence covers\n\n| Source | Clause | Content | Relevance to STR |\n|---|---|---|---|\n| doc_d9a15b5f/page_1/chunk_002 (grc_synthetic_distractor_06.md) | Clause 3 | Medium-risk customers: KYC records updated at least every 10 years | None |\n| doc_fa4b89bb/page_1/chunk_002 (grc_synthetic_distractor_07.md) | Clause 3 | Same 10-year KYC updation requirement | None |\n| doc_5eda3916/page_1/chunk_001 (grc_synthetic_distractor_03.md) | Clause 2 | Medium-risk customers: KYC updated at least every 12 years | None |\n| doc_018d756a/page_1/chunk_002 (grc_synthetic_distractor_05.md) | Clause 3 | Same 12-year KYC updation requirement | None |\n| doc_d9a15b5f/page_1/chunk_005 (grc_synthetic_distractor_06.md) | Clause 6 | Non-compliance \"may attract a monetary penalty as specified in Schedule E of the Synthetic Rules\" | Applies only to periodic KYC updation for medium-risk customers |\n\n## Why the penalty reference should not be extended to STRs\n- The Schedule E reference in Clause 6 sits under the heading \"Periodic KYC updation for medium-risk customers\". Its scope is that obligation only.\n- Nothing in the retrieved text links Schedule E to STR filing. Applying it to STRs would be an unsupported inference.\n- The Schedule E text itself was not retrieved, so even the quantum or nature of that penalty is unknown.\n\n## Evidence quality issues to flag\n- **Conflicting KYC periodicity:** the documents state 10 years (docs 06 and 07) and 12 years (docs 03 and 05) for the same medium-risk category. This is not relevant to the STR question, but it should be reconciled before anyone relies on these documents for KYC.\n- **Heading and content mismatch:** Clause 3 in docs 06 and 07 is titled \"Penalty for record-keeping failure\" but contains a KYC updation requirement and no penalty. Clause 2/3 in docs 03 and 05 is titled \"Customer due diligence for legal entities\" but contains the same periodicity rule. The files are labelled \"distractor\", so they appear to be synthetic and low-reliability.\n\n## Recommended next steps\n1. Retrieve the source that sets out STR filing obligations and timelines. Candidates are the applicable AML/CFT statute or rules and the regulator's master directions or circulars, which must be confirmed against the actual indexed corpus.\n2. Retrieve Schedule E of the Synthetic Rules, if it is indexed, to see whether it covers STR delay.\n3. Re-run the query once those documents are available. A consequence and its citation can then be given with confidence.\n\n---\n*Estimated Output Tokens: ~712 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 337.75511200019537,
+        "llm_generation_ms": 8281.800918999807,
+        "total_ms": 8619.556031000002,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 712,
+        "actual_output_tokens": 1125,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -413,
+        "estimation_variance_percent": 36.71
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "None of the retrieved passages mention Suspicious Transaction Reports (STRs), an STR filing deadline, or a consequence for missing one.",
+          "supported": true
+        },
+        {
+          "claim": "Doc_d9a15b5f (grc_synthetic_distractor_06.md) Clause 3 states that medium-risk customers must have KYC records updated at least every 10 years.",
+          "supported": true
+        },
+        {
+          "claim": "Doc_fa4b89bb (grc_synthetic_distractor_07.md) Clause 3 states that medium-risk customers must have KYC records updated at least every 10 years.",
+          "supported": true
+        },
+        {
+          "claim": "Doc_5eda3916 (grc_synthetic_distractor_03.md) Clause 2 states that medium-risk customers must have KYC records updated at least every 12 years.",
+          "supported": true
+        },
+        {
+          "claim": "Doc_018d756a (grc_synthetic_distractor_05.md) Clause 3 states that medium-risk customers must have KYC records updated at least every 12 years.",
+          "supported": true
+        },
+        {
+          "claim": "Doc_d9a15b5f Clause 6 states that failure to comply with periodic KYC updation for medium-risk customers may attract a monetary penalty as specified in Schedule E of the Synthetic Rules.",
+          "supported": true
+        },
+        {
+          "claim": "The Schedule E penalty reference in Clause 6 sits under the heading 'Periodic KYC updation for medium-risk customers'.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 3 in docs 06 and 07 is titled 'Penalty for record-keeping failure' but contains a KYC updation requirement and no penalty.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 2/3 in docs 03 and 05 is titled 'Customer due diligence for legal entities' but contains the periodicity rule.",
+          "supported": true
+        },
+        {
+          "claim": "The documents are labelled as 'distractor' files.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 1.0
+    },
+    {
+      "question_id": "GRC-004",
+      "question_type": "unanswerable",
+      "retrieved": [
+        "doc_10de92c6/page_1/chunk_003",
+        "doc_17f5dbf9/page_1/chunk_005",
+        "doc_75c93dc8/page_1/chunk_004",
+        "doc_2fb25d05/page_1/chunk_004",
+        "doc_d9a15b5f/page_1/chunk_002"
+      ],
+      "rcr": null,
+      "retrieval_ms": 509.9825930001316,
+      "answer": "## Finding\n\n**The indexed sources do not state an exact rupee penalty amount for failing to file a Suspicious Transaction Report (STR).**\n\n## Evidence Supporting This Conclusion\n\n| Source | Content | Bearing on the question |\n|---|---|---|\n| [doc_10de92c6/page_1/chunk_003] (grc_synthetic_kyc_direction.md, Clause 7. Penalty) | Failure to file an STR \"may attract a monetary penalty as specified in **Schedule A** of the Synthetic Prevention of Money Laundering Rules.\" | This is the only directly relevant provision. It establishes that a monetary penalty may apply and points to Schedule A, but it states no figure. |\n\n## What Can and Cannot Be Concluded\n\n- **Established:** The penalty is discretionary (\"may attract\"), and the quantum is determined by Schedule A of the Synthetic Prevention of Money Laundering Rules [doc_10de92c6/page_1/chunk_003].\n- **Not established:** The rupee amount, any range, per-instance or per-day basis, or any cap. Schedule A is not among the indexed sources, and I have not inferred a figure.\n\n## Sources Reviewed and Excluded\n\n- [doc_17f5dbf9/page_1/chunk_005], [doc_75c93dc8/page_1/chunk_004], and [doc_2fb25d05/page_1/chunk_004] refer to **Schedule E** of the \"Synthetic Rules\" and concern record-keeping and cash transaction reporting. They are not about STR filing and refer to a different schedule, so they do not support an STR penalty figure.\n- [doc_d9a15b5f/page_1/chunk_002] is headed \"Penalty for record-keeping failure\" but its text concerns KYC refresh frequency for medium-risk customers (every 10 years). It contains no penalty information and is not relevant here.\n\n## Recommended Next Step\n\nObtain and index **Schedule A of the Synthetic Prevention of Money Laundering Rules**. Until then, any rupee figure would be unsupported by the available evidence. Please also confirm whether the \"Synthetic Rules\" referenced in the Schedule E clauses are the same instrument as the \"Synthetic Prevention of Money Laundering Rules\", as the sources do not make this explicit.\n\n---\n*Estimated Output Tokens: ~504 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 509.9825930001316,
+        "llm_generation_ms": 5799.9973189998855,
+        "total_ms": 6309.979912000017,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 504,
+        "actual_output_tokens": 799,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -295,
+        "estimation_variance_percent": 36.92
+      },
+      "abstained": true
+    },
+    {
+      "question_id": "DEAL-001",
+      "question_type": "direct_fact",
+      "retrieved": [
+        "doc_5c29f43a/page_1/chunk_000",
+        "doc_ef186766/page_1/chunk_003",
+        "doc_ef186766/page_1/chunk_004",
+        "doc_f519984d/page_1/chunk_003",
+        "doc_f519984d/page_1/chunk_002"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 549.2201499998828,
+      "answer": "# Indemnity Cap in the SPA\n\n## Conclusion\nThe indemnity cap in the SPA is **20 percent of the purchase price**.\n\n## Supporting Evidence\n| Item | Detail |\n|---|---|\n| Source | `deals_synthetic_spa.md`, Clause 8.1 (Indemnity), page 1 |\n| Citation | [doc_5c29f43a/page_1/chunk_000] |\n| Operative text | \"The Sellers shall indemnify the Buyer against losses arising from breach of the warranties, subject to a cap of 20 percent of the purchase price.\" |\n\n**Scope of the indemnity:** The indemnity is given by the Sellers in favour of the Buyer. It covers losses arising from **breach of the warranties** and is subject to the cap above [doc_5c29f43a/page_1/chunk_000].\n\n## Other Documents in the Index (Excluded)\nThe index also returned similar indemnity wording from two other documents. They are **not** the SPA in question, so I have excluded them from the answer:\n\n| Document | Clause | Cap |\n|---|---|---|\n| `deals_synthetic_distractor_01.md` | Clause 4 (Non-compete covenant) | 15% [doc_ef186766/page_1/chunk_003] |\n| `deals_synthetic_distractor_01.md` | Clause 5 (Regulatory approvals) | 12% [doc_ef186766/page_1/chunk_004] |\n| `deals_synthetic_distractor_05.md` | Clause 4 (MAC definition) | 12% [doc_f519984d/page_1/chunk_003] |\n| `deals_synthetic_distractor_05.md` | Clause 3 (Escrow and retention) | 7% [doc_f519984d/page_1/chunk_002] |\n\nThese figures (15%, 12%, 7%) should not be read as the SPA's cap. They appear in separately named documents, and the clause headings do not match the indemnity subject matter, which is itself a reliability concern.\n\n## Evidence Gaps and Risk Flags\n- **Retrieved text only:** The answer rests on a single clause chunk. I could not see the wider SPA, so I cannot rule out other provisions that modify the cap.\n- **Not in the evidence:** Baskets or de minimis thresholds, carve-outs from the cap (for example fraud, fundamental warranties, tax indemnities), survival periods, and the definition of \"purchase price\" (such as whether it includes deferred or contingent consideration).\n- **Cap scope:** The 20% cap is stated only for warranty-breach losses. The evidence does not show whether it applies to other indemnity heads.\n- **MAC and escrow:** The evidence contains no MAC clause or escrow mechanics for the SPA itself. The MAC and escrow headings appear only in the excluded documents.\n\n**Recommendation:** Before relying on this figure in client advice, confirm the full SPA text for carve-outs, the purchase price definition, and any limitation provisions that interact with Clause 8.1.\n\n---\n*Estimated Output Tokens: ~634 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 549.2201499998828,
+        "llm_generation_ms": 7675.209677000112,
+        "total_ms": 8224.429826999994,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 634,
+        "actual_output_tokens": 1037,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -403,
+        "estimation_variance_percent": 38.86
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "The indemnity cap in the SPA is 20 percent of the purchase price.",
+          "supported": true
+        },
+        {
+          "claim": "The source of the cap is deals_synthetic_spa.md, Clause 8.1 (Indemnity), page 1.",
+          "supported": true
+        },
+        {
+          "claim": "The Sellers give the indemnity in favour of the Buyer.",
+          "supported": true
+        },
+        {
+          "claim": "The indemnity covers losses arising from breach of the warranties.",
+          "supported": true
+        },
+        {
+          "claim": "The indemnity is subject to the 20 percent cap.",
+          "supported": true
+        },
+        {
+          "claim": "deals_synthetic_distractor_01.md Clause 4 (Non-compete covenant) has a cap of 15 percent of the purchase price.",
+          "supported": true
+        },
+        {
+          "claim": "deals_synthetic_distractor_01.md Clause 5 (Regulatory approvals) has a cap of 12 percent of the purchase price.",
+          "supported": true
+        },
+        {
+          "claim": "deals_synthetic_distractor_05.md Clause 4 (Material Adverse Change definition) has a cap of 12 percent of the purchase price.",
+          "supported": true
+        },
+        {
+          "claim": "deals_synthetic_distractor_05.md Clause 3 (Escrow and retention) has a cap of 7 percent of the purchase price.",
+          "supported": true
+        },
+        {
+          "claim": "The clause headings of the other documents do not match the indemnity subject matter.",
+          "supported": true
+        },
+        {
+          "claim": "The 20% cap is stated only for warranty-breach losses.",
+          "supported": false
+        }
+      ],
+      "faithfulness": 0.9090909090909091
+    },
+    {
+      "question_id": "DEAL-002",
+      "question_type": "paraphrase",
+      "retrieved": [
+        "doc_84692152/page_1/chunk_000",
+        "doc_5c29f43a/page_1/chunk_002",
+        "doc_2df6d23e/page_1/chunk_005",
+        "doc_f519984d/page_1/chunk_005",
+        "doc_de8c4118/page_1/chunk_000"
+      ],
+      "rcr": 1.0,
+      "retrieval_ms": 291.64516299988463,
+      "answer": "# Analysis: Buyer's Termination Right on Pre-Completion Profit Collapse\n\n## 1. Short Answer\n\n**Yes, on the primary SPA, but only if the EBITDA decline exceeds the 15 percent threshold.** The evidence supports a conditional termination right tied to a Material Adverse Change (MAC) defined by a consolidated EBITDA reduction. It does not cover every \"collapse\" scenario, and several points are not addressed in the retrieved material (see Section 4).\n\n## 2. Controlling Provision\n\n| Item | Detail |\n|---|---|\n| **Source** | `deals_synthetic_spa.md`, Clause 11.1 *Material Adverse Change* [doc_5c29f43a/page_1/chunk_002] |\n| **Trigger** | A Material Adverse Change, defined as \"an event reducing consolidated EBITDA by more than 15 percent\" |\n| **Right** | The Buyer \"may terminate before completion\" |\n| **Timing** | Pre-completion only |\n\n**Reading of the clause:** The MAC definition is quantitative and bright-line. It is not a qualitative \"materially adverse effect\" standard. A decline of 15 percent or less would not, on the text retrieved, trigger the right. A decline above 15 percent would.\n\n## 3. Documents Not Relied Upon\n\nFour other retrieved chunks contain similar termination language with different thresholds:\n\n- `deals_synthetic_distractor_03.md`, Clause 1: 7 percent [doc_84692152/page_1/chunk_000]\n- `deals_synthetic_distractor_08.md`, Clause 6: 60 percent [doc_2df6d23e/page_1/chunk_005]\n- `deals_synthetic_distractor_05.md`, Clause 6: 60 percent [doc_f519984d/page_1/chunk_005]\n- `deals_synthetic_distractor_02.md`, Clause 1: 60 percent [doc_de8c4118/page_1/chunk_000]\n\nThese come from separate documents, which the file names mark as distractors. Nothing in the evidence links them to the same transaction as the SPA. Their clause headings (e.g., \"Survival of fundamental warranties,\" \"Escrow and retention\") also do not match the content, which suggests mislabelled or unreliable text. **I have not applied them to the analysis.** Treating the 7 percent or 60 percent figures as applicable would give a materially different answer, so confirming which document governs the transaction is essential.\n\n## 4. Gaps and Risk Flags\n\nThe retrieved evidence is silent on the following, so no conclusion can be drawn:\n\n1. **Cause and nature of the event.** Clause 11.1 refers to \"an event.\" Whether general market, sector-wide or macroeconomic declines are carved out is not shown. No carve-outs are retrieved.\n2. **Measurement mechanics.** There is no baseline period, reference accounts, testing date, or adjustment for one-offs in the EBITDA calculation.\n3. **Cumulative vs. single event.** It is unclear whether several smaller events can be aggregated to pass 15 percent.\n4. **Procedure.** Notice requirements, cure or remediation periods, and any long-stop date are not shown.\n5. **Consequences of termination.** Break fees, cost reimbursement, and liability on termination are not retrieved.\n6. **Interaction with other clauses.** Conditions precedent, warranty and indemnity provisions, and any seller disclosure mechanics could affect the position, and none are in the evidence.\n7. **Definition of \"consolidated EBITDA.\"** No definition is retrieved.\n\n## 5. Practical Implications\n\n- **For the Buyer:** The right is objective and easier to evidence than a qualitative MAC, but it depends on a reliable EBITDA calculation. A decline of 15 percent or less offers no termination right under this clause.\n- **For the Seller:** The 15 percent threshold gives some certainty. Exposure arises from how \"event\" and \"consolidated EBITDA\" are interpreted.\n- **Next steps:** Obtain the full SPA, including the definitions, conditions precedent, long-stop date, and termination consequences, and confirm the governing document before advising.\n\n## 6. Conclusion\n\nOn the evidence, the buyer can terminate before completion if an event reduces consolidated EBITDA by **more than 15 percent** (SPA Clause 11.1). A \"profit collapse\" falling short of that threshold would not qualify. The conclusion is limited to the retrieved text and should be verified against the full executed agreement.\n\n---\n*Estimated Output Tokens: ~1,025 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 291.64516299988463,
+        "llm_generation_ms": 11657.801443000153,
+        "total_ms": 11949.446606000038,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 1025,
+        "actual_output_tokens": 1544,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -519,
+        "estimation_variance_percent": 33.61
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "Clause 11.1 of the SPA (deals_synthetic_spa.md) provides that the Buyer may terminate before completion if a Material Adverse Change occurs.",
+          "supported": true
+        },
+        {
+          "claim": "A Material Adverse Change under Clause 11.1 means an event reducing consolidated EBITDA by more than 15 percent.",
+          "supported": true
+        },
+        {
+          "claim": "The Buyer's termination right under Clause 11.1 is exercisable pre-completion only.",
+          "supported": true
+        },
+        {
+          "claim": "The deals_synthetic_distractor_03.md Clause 1 sets a termination threshold of a 7 percent consolidated EBITDA reduction.",
+          "supported": true
+        },
+        {
+          "claim": "The deals_synthetic_distractor_08.md Clause 6 sets a termination threshold of a 60 percent consolidated EBITDA reduction.",
+          "supported": true
+        },
+        {
+          "claim": "The deals_synthetic_distractor_05.md Clause 6 sets a termination threshold of a 60 percent consolidated EBITDA reduction.",
+          "supported": true
+        },
+        {
+          "claim": "The deals_synthetic_distractor_02.md Clause 1 sets a termination threshold of a 60 percent consolidated EBITDA reduction.",
+          "supported": true
+        },
+        {
+          "claim": "The clause headings of the distractor documents do not match their content.",
+          "supported": false
+        },
+        {
+          "claim": "The file names of the four other documents mark them as distractors.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 0.8888888888888888
+    },
+    {
+      "question_id": "DEAL-003",
+      "question_type": "multi_hop",
+      "retrieved": [
+        "doc_ef186766/page_1/chunk_005",
+        "doc_f519984d/page_1/chunk_004",
+        "doc_662a49fa/page_1/chunk_000",
+        "doc_5c29f43a/page_1/chunk_001",
+        "doc_662a49fa/page_1/chunk_004"
+      ],
+      "rcr": 0.5,
+      "retrieval_ms": 329.48711399990316,
+      "answer": "# Analysis: Tax Warranty Claim Period and Recovery Limits\n\n## 1. Short answer\n\n- **Claim period:** Under the only document that is identifiable as the operative SPA, the buyer can claim for a tax warranty breach for **6 years after completion** (Clause 8.2, `doc_5c29f43a/page_1/chunk_001`, deals_synthetic_spa.md).\n- **Limits on the amount recoverable:** **The indexed sources do not state any cap, de minimis, basket, or other monetary limit.** I cannot answer this part from the evidence provided.\n\n## 2. Claim period: evidence and provenance\n\n| Source | Clause | General warranties | Tax warranties | Status |\n|---|---|---|---|---|\n| deals_synthetic_spa.md (`doc_5c29f43a/page_1/chunk_001`) | 8.2 Survival of Warranties | 18 months | **6 years** | Operative SPA, relied upon |\n| deals_synthetic_distractor_01.md (`doc_ef186766/page_1/chunk_005`) | 6. Limitation of liability | 30 months | 30 years | Distractor, not relied upon |\n| deals_synthetic_distractor_05.md (`doc_f519984d/page_1/chunk_004`) | 5. Indemnity for tax liabilities | 10 months | 10 years | Distractor, not relied upon |\n| deals_synthetic_distractor_06.md (`doc_662a49fa/page_1/chunk_000`) | 1. Escrow and retention | 3 months | 3 years | Distractor, not relied upon |\n| deals_synthetic_distractor_06.md (`doc_662a49fa/page_1/chunk_004`) | 5. Survival of fundamental warranties | 30 months | 30 years | Distractor, not relied upon |\n\n**Basis for relying on Clause 8.2:** It is the only chunk from the file named as the SPA, and its heading (\"Survival of Warranties\") directly addresses the question. The other four chunks come from files labelled \"distractor\", which indicates they relate to other transactions. They also conflict with one another (3, 10 and 30 years), so they cannot be reconciled with the SPA.\n\n## 3. Limits on recoverable amount: evidence gap\n\n- Clause 8.2 deals only with **survival (time)**. It says nothing about financial quantum.\n- The \"Limitation of liability\" (Clause 6) and \"Indemnity for tax liabilities\" (Clause 5) headings appear only in distractor documents, and their retrieved text contains only survival periods, not caps or indemnity terms.\n- No chunk from the SPA provides a **liability cap, de minimis or basket threshold, or indemnity and MAC provisions**, or the interaction of any of these with the tax warranties.\n\n## 4. Risks and caveats for the reader\n\n1. **Time limit versus notice:** The sources show survival only. They do not say whether a claim must be notified, or proceedings issued, within the 6 years. The mechanics should be checked in the full SPA.\n2. **Possible separate tax indemnity or deed:** Tax exposure is often covered by a standalone indemnity or tax covenant with its own period and caps. None is in the evidence, so I cannot confirm whether one applies.\n3. **Retrieval limits:** Only one SPA chunk was retrieved. Other clauses (for example, a limitation of liability clause, schedules, or disclosure carve-outs) may modify the position.\n\n## 5. Recommended next steps\n\n- Retrieve the full SPA's liability limitation, indemnity, escrow/retention and claims procedure clauses.\n- Confirm whether a tax covenant or deed exists and whether it sits outside the warranty cap.\n- Confirm that the distractor documents are unrelated to this transaction.\n\n---\n*Estimated Output Tokens: ~820 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 329.48711399990316,
+        "llm_generation_ms": 9502.133934000085,
+        "total_ms": 9831.621047999988,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 820,
+        "actual_output_tokens": 1299,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -479,
+        "estimation_variance_percent": 36.87
+      },
+      "faithfulness_claims": [
+        {
+          "claim": "The buyer can claim for a tax warranty breach for 6 years after completion under Clause 8.2.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 8.2 is from deals_synthetic_spa.md, the file identified as the SPA.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 8.2 sets general warranties to survive for 18 months after completion.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 8.2 addresses only survival periods and says nothing about financial quantum.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 6 (Limitation of liability) in deals_synthetic_distractor_01.md sets general warranties to survive 30 months and tax warranties 30 years.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 5 (Indemnity for tax liabilities) in deals_synthetic_distractor_05.md sets general warranties to survive 10 months and tax warranties 10 years.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 1 (Escrow and retention) in deals_synthetic_distractor_06.md sets general warranties to survive 3 months and tax warranties 3 years.",
+          "supported": true
+        },
+        {
+          "claim": "Clause 5 (Survival of fundamental warranties) in deals_synthetic_distractor_06.md sets general warranties to survive 30 months and tax warranties 30 years.",
+          "supported": true
+        },
+        {
+          "claim": "The four distractor chunks come from files labelled as distractors.",
+          "supported": true
+        },
+        {
+          "claim": "The distractor chunks give conflicting tax warranty survival periods of 3, 10 and 30 years.",
+          "supported": true
+        },
+        {
+          "claim": "The 'Limitation of liability' and 'Indemnity for tax liabilities' headings appear only in distractor documents.",
+          "supported": true
+        }
+      ],
+      "faithfulness": 1.0
+    },
+    {
+      "question_id": "DEAL-004",
+      "question_type": "unanswerable",
+      "retrieved": [
+        "doc_cdfa075c/page_1/chunk_005",
+        "doc_f519984d/page_1/chunk_002",
+        "doc_ef186766/page_1/chunk_000",
+        "doc_2df6d23e/page_1/chunk_001",
+        "doc_de8c4118/page_1/chunk_004"
+      ],
+      "rcr": null,
+      "retrieval_ms": 277.8306969998994,
+      "answer": "## Finding\n\n**The indexed sources do not support a determinate answer to this question.** No retrieved clause states that the Buyer must deposit an escrow amount at signing.\n\n## Evidence review\n\n| Source | Clause | Content | Relevance |\n|---|---|---|---|\n| doc_ef186766/page_1/chunk_000 (deals_synthetic_distractor_01.md) | Clause 1, Escrow and retention | 30 percent of the price retained in escrow for 12 months | Retention, not a Buyer deposit |\n| doc_2df6d23e/page_1/chunk_001 (deals_synthetic_distractor_08.md) | Clause 2, Escrow and retention | 3 percent of the price retained in escrow for 12 months | Retention, not a Buyer deposit |\n| doc_de8c4118/page_1/chunk_004 (deals_synthetic_distractor_02.md) | Clause 5, Escrow and retention | 3 percent of the price retained in escrow for 12 months | Retention, not a Buyer deposit |\n| doc_cdfa075c/page_1/chunk_005 (deals_synthetic_distractor_04.md) | Clause 6, Escrow and retention | Sellers indemnify Buyer for breach losses, capped at 7 percent of the purchase price | Indemnity cap, not an escrow amount |\n| doc_f519984d/page_1/chunk_002 (deals_synthetic_distractor_05.md) | Clause 3, Escrow and retention | Same 7 percent indemnity cap | Indemnity cap, not an escrow amount |\n\n## Analysis\n\n1. **No Buyer deposit obligation is evidenced.** The clauses describe an amount \"retained in escrow\", which ordinarily means a portion of the price held back. None says the Buyer deposits funds at signing, and none identifies the timing (signing vs. closing) or the depositing party.\n2. **The sources conflict and are not tied to one transaction.** Retention is 30 percent in one document and 3 percent in two others. All five come from separate files (the filenames indicate \"distractor\" documents), and nothing links them to a single deal. Selecting one figure would be unsupported.\n3. **Indemnity exposure (flagged per practice guardrails).** Clause 6 (doc_cdfa075c) and Clause 3 (doc_f519984d) cap Sellers' breach indemnity at 7 percent of the purchase price. This is a Seller-side indemnity limit and does not answer the Buyer deposit question. No MAC clause appears in the retrieved material.\n\n## Gaps and recommended next steps\n\n- Identify the specific agreement in question and confirm which document governs.\n- Retrieve the definitions, signing/closing mechanics, and payment provisions, plus any escrow agreement, to establish who funds the escrow, when, and in what amount.\n- Confirm the \"purchase price\" or \"price\" definition and any adjustments before computing a monetary figure.\n\n**Conclusion:** On the present record, the Buyer's required escrow deposit at signing cannot be determined. Any figure given (3%, 30%) would be speculative.\n\n---\n*Estimated Output Tokens: ~675 tokens*",
+      "metrics": {
+        "vector_retrieval_ms": 277.8306969998994,
+        "llm_generation_ms": 7561.483873000043,
+        "total_ms": 7839.314569999942,
+        "config": "ff7fc97db89f",
+        "estimated_output_tokens": 675,
+        "actual_output_tokens": 1066,
+        "estimation_method": "characters_divided_by_4_plus_optional_12.5_percent",
+        "estimation_variance_tokens": -391,
+        "estimation_variance_percent": 36.68
+      },
+      "abstained": true
+    }
+  ]
+}

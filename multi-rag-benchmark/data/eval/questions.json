@@ -1,0 +1,200 @@
+[
+  {
+    "question_id": "TAX-001",
+    "practice_area": "tax",
+    "question_type": "direct_fact",
+    "question": "By when must input tax credit be claimed?",
+    "ground_truth_facts": [
+      "Credit must be claimed by the due date of the September return following the financial year of the invoice."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "tax_synthetic_gst_circular.md|Section 2"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "TAX-002",
+    "practice_area": "tax",
+    "question_type": "paraphrase",
+    "question": "Can I take the tax I paid on purchases off my bill if my vendor never filed their return?",
+    "ground_truth_facts": [
+      "Credit requires that the supplier has filed the return and tax has been paid."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "tax_synthetic_gst_circular.md|Section 1"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "TAX-003",
+    "practice_area": "tax",
+    "question_type": "temporal",
+    "question": "Does the ISD PAN rule apply retrospectively, and from when?",
+    "ground_truth_facts": [
+      "The ISD clarification applies retrospectively from 2024-04-01."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "tax_synthetic_gst_circular.md|Section 3"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "TAX-004",
+    "practice_area": "tax",
+    "question_type": "multi_hop",
+    "question": "Which turnover threshold triggers e-invoicing, and is it prospective or retrospective compared with the ISD clarification?",
+    "ground_truth_facts": [
+      "E-invoicing above 5 crore turnover, prospective from 2025-04-01.",
+      "ISD clarification is retrospective from 2024-04-01."
+    ],
+    "required_entities": [
+      "Input Service Distributor",
+      "e-invoice"
+    ],
+    "required_relations": [],
+    "gold_sources": [
+      "tax_synthetic_gst_circular.md|Section 4",
+      "tax_synthetic_gst_circular.md|Section 3"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "TAX-005",
+    "practice_area": "tax",
+    "question_type": "unanswerable",
+    "question": "What is the late fee for delayed e-invoice generation under Section 9?",
+    "ground_truth_facts": [],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [],
+    "answerable": false
+  },
+  {
+    "question_id": "GRC-001",
+    "practice_area": "grc",
+    "question_type": "direct_fact",
+    "question": "Within how many days must a suspicious transaction report be filed?",
+    "ground_truth_facts": [
+      "STR must be filed with the FIU within seven days of concluding suspicion."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "grc_synthetic_kyc_direction.md|Clause 6"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "GRC-002",
+    "practice_area": "grc",
+    "question_type": "paraphrase",
+    "question": "How often do we have to refresh paperwork on risky clients?",
+    "ground_truth_facts": [
+      "High-risk customers' KYC must be updated at least every two years."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "grc_synthetic_kyc_direction.md|Clause 5"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "GRC-003",
+    "practice_area": "grc",
+    "question_type": "multi_hop",
+    "question": "If an entity misses the STR deadline, what is the consequence and where is it specified?",
+    "ground_truth_facts": [
+      "STR must be filed within seven days.",
+      "Failure may attract a monetary penalty per Schedule A."
+    ],
+    "required_entities": [
+      "Financial Intelligence Unit",
+      "Schedule A"
+    ],
+    "required_relations": [],
+    "gold_sources": [
+      "grc_synthetic_kyc_direction.md|Clause 6",
+      "grc_synthetic_kyc_direction.md|Clause 7"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "GRC-004",
+    "practice_area": "grc",
+    "question_type": "unanswerable",
+    "question": "What is the exact rupee penalty amount for failing to file an STR?",
+    "ground_truth_facts": [],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [],
+    "answerable": false
+  },
+  {
+    "question_id": "DEAL-001",
+    "practice_area": "deals",
+    "question_type": "direct_fact",
+    "question": "What is the indemnity cap in the SPA?",
+    "ground_truth_facts": [
+      "Indemnity capped at 20 percent of purchase price."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "deals_synthetic_spa.md|Clause 8.1"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "DEAL-002",
+    "practice_area": "deals",
+    "question_type": "paraphrase",
+    "question": "Can the buyer walk away if the target's profits collapse before closing?",
+    "ground_truth_facts": [
+      "Buyer may terminate on a MAC: EBITDA reduction over 15 percent."
+    ],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [
+      "deals_synthetic_spa.md|Clause 11.1"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "DEAL-003",
+    "practice_area": "deals",
+    "question_type": "multi_hop",
+    "question": "How long can the buyer claim for a tax-related warranty breach, and what limits the amount recoverable?",
+    "ground_truth_facts": [
+      "Tax warranties survive 6 years.",
+      "Indemnity cap is 20 percent of purchase price."
+    ],
+    "required_entities": [
+      "Sellers",
+      "Buyer"
+    ],
+    "required_relations": [],
+    "gold_sources": [
+      "deals_synthetic_spa.md|Clause 8.2",
+      "deals_synthetic_spa.md|Clause 8.1"
+    ],
+    "answerable": true
+  },
+  {
+    "question_id": "DEAL-004",
+    "practice_area": "deals",
+    "question_type": "unanswerable",
+    "question": "What escrow amount is the Buyer required to deposit at signing?",
+    "ground_truth_facts": [],
+    "required_entities": [],
+    "required_relations": [],
+    "gold_sources": [],
+    "answerable": false
+  }
+]
